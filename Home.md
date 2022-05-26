@@ -1,1 +1,1 @@
-some program note.
+some note for linux c++.
