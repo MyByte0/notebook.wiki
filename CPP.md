@@ -310,6 +310,8 @@ template<auto Val, typename T = decltype(Val)>
 T foo();					// since C++17
 ```
 
+<br />
+
 折叠表达式
 ```
 // define class that combines operator() for variadic base classes:
@@ -342,6 +344,7 @@ std::cout << bs.template to_string<char, std::char_traits<char>, std::allocator<
 // use .template call member template function
 ```  
   
+<br />
 
  C++14 中引入的泛型 lambdas  
 ```
@@ -350,6 +353,8 @@ return x + y;
 }
 ```
 
+<br />
+
 C++14 变量模板
 ```
 template<typename T>
@@ -357,6 +362,9 @@ constexpr T pi{3.1415926535897932385};
 std::cout << pi<double> << ’\n’;
 std::cout << pi<float> << ’\n’;
 ```
+
+<br />
+
 模板参数模板
 ```
 template<typename T, template<typename Elem> class Cont>
@@ -372,6 +380,8 @@ return T();
 }
 
 ```
+
+<br />
 
 std::is_convertiable<FROM, TO>
 ```
@@ -393,6 +403,9 @@ std::cout << "tmpl copy constructor\n";
 };
 std::enable_if_t<!std::is_integral<T>::value>
 ```
+
+<br />
+
 用concept对模板参数作限制，代替std::enable_if_t
 SFINAE substitution failure is not an error
 
@@ -418,6 +431,8 @@ CRTP
 通过 基类虚函数+子类参数实例化其虚函数，使用时利用基类虚+创建模版实例化子类，实现调用。
 参考std::any,std::shared_ptr,std::function的实现
 
+<br />
+
 Mixins
 ```
 template<typename... Mixins>
@@ -425,6 +440,7 @@ class D : public Mixins...
 {};
 ```
   
+<br />
   
 表达式模板
 
