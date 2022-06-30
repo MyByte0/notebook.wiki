@@ -287,11 +287,11 @@ lambda 函数入参auto/auto&/auto&&。
 
 利用std::promise作一次性通信。
 
-利用std::atomic内存序进行线程同步。atomic保证上下文执行顺序 ，volatile 变量状态实时同步。
+利用std::atomic内存序进行线程同步。atomic保证上下文执行顺序 ，volatile 变量状态实时同步。  
 
-可复制的形参，在移动成本低并且一定会被复制的前提下，可以将其按值传递。
+可复制的形参，在移动成本低并且一定会被复制的前提下，可以将其按值传递。  
 
-用emplace接口代替insert，插入的值是通过构造函数插入到容器中，不是通过赋值。使用emplace系列函数的时候要注意确保传递正确的参数。
+用emplace接口代替insert，插入的值是通过构造函数插入到容器中，不是通过赋值。使用emplace系列函数的时候要注意确保传递正确的参数。  
 
 # **C++模板**
 模板参数如果是按值传递的，那么相应的模板类型会 decay
@@ -303,8 +303,8 @@ Stack( char const*) -> Stack<std::string>;		// since C++17
 
 非类型模板参数是有限制的。通常它们只能是整形常量（包含枚举），指向
 objects/functions/members 的指针，objects 或者 functions 的左值引用，或者是 std::nullptr_t
-（类型是 nullptr）。
-浮点型数值或者 class 类型的对象都不能作为非类型模板参数使用
+（类型是 nullptr）。  
+浮点型数值或者 class 类型的对象都不能作为非类型模板参数使用  
 ```
 template<auto Val, typename T = decltype(Val)>
 T foo();					// since C++17
@@ -331,14 +331,14 @@ T x{}; // x is zero (or false) if T is a built-in type
 }
 ```
 
-模板类内定义模板成员
+模板类内定义模板成员  
 ```
 template<typename T>
 template<typename T2>
 …
 ```
 
-某些情况下， 在调用成员模板的时候需要显式地指定其模板参数的类型。
+某些情况下， 在调用成员模板的时候需要显式地指定其模板参数的类型。  
 ```
 std::cout << bs.template to_string<char, std::char_traits<char>, std::allocator<char>>();
 // use .template call member template function
@@ -406,30 +406,30 @@ std::enable_if_t<!std::is_integral<T>::value>
 
 <br />
 
-用concept对模板参数作限制，代替std::enable_if_t
-SFINAE substitution failure is not an error
+用concept对模板参数作限制，代替std::enable_if_t  
+SFINAE substitution failure is not an error  
 
 ```
 if constexpr true  // since C++17
 ```
 
-继承自std::true_type/std::false_type，达成tag distributing实现控制
+继承自std::true_type/std::false_type，达成tag distributing实现控制  
 
-std::invoke处理所有functional
-使用 decltype(auto)来完美转发返回值
-std::addressof返回对象地址（&可能符号重载）
-使用模板创造静态多态
+std::invoke处理所有functional  
+使用 decltype(auto)来完美转发返回值  
+std::addressof返回对象地址（&可能符号重载）  
+使用模板创造静态多态  
 
-std::decay<T> 不需知道构造参数
+std::decay<T> 不需知道构造参数  
 
-tuple 异质容器
-EBCO 空基类优化空间占用
+tuple 异质容器  
+EBCO 空基类优化空间占用  
 
-类型擦除 Type Erasure
+类型擦除 Type Erasure  
 
-CRTP
-通过 基类虚函数+子类参数实例化其虚函数，使用时利用基类虚+创建模版实例化子类，实现调用。
-参考std::any,std::shared_ptr,std::function的实现
+CRTP  
+通过 基类虚函数+子类参数实例化其虚函数，使用时利用基类虚+创建模版实例化子类，实现调用。  
+参考std::any,std::shared_ptr,std::function的实现  
 
 <br />
 
@@ -442,9 +442,9 @@ class D : public Mixins...
   
 <br />
   
-表达式模板
+表达式模板  
 
-元编程解决方案应该在如下 3 个维度中间做选择
+元编程解决方案应该在如下 3 个维度中间做选择  
 
 计算维度（Compution）  
 反射维度（Reflection）  
