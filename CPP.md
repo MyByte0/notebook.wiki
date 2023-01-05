@@ -237,7 +237,7 @@ decltype 推导左值表达式会推导出 T&。
 
 enum class 有作用域，不能进行隐式的类型转换，可以进行前向声明。
 
-= fedault 使用编译器默认生成函数。= delete 删除函数。
+= default 使用编译器默认生成函数。= delete 删除函数。
 
 要重写的函数添加override关键字，让编译器负责检查。
 
